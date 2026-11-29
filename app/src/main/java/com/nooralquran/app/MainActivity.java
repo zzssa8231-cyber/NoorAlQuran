@@ -751,11 +751,17 @@ public class MainActivity extends Activity {
         layout.addView(datePanel, dateParams);
         startHomeClock();
 
-        // Three independent featured destinations on the home screen.
-        addHomeFeatureCard("⭐", "نور بلس", "مكتبة تعليمية مميزة للكبار والأطفال • ٣٠٬٠٠٠ د.ع شهرياً",
-            "استكشف المميزات", Color.rgb(91,65,35), Color.rgb(218,184,111), this::showNoorPlus);
-        addHomeFeatureCard("🫧", "لعبة فقاعات الألوان", "لعبة مستقلة • صوّب واجمع الفقاعات المتشابهة",
+        // Independent quick-access cards for the main learning paths.
+        addHomeFeatureCard("🎧", "التلاوة والاستماع", "اختر القارئ والسورة واستمع إلى القرآن",
+            "افتح التلاوة", Color.rgb(27,72,78), Color.rgb(95,190,185), this::audioScreen);
+        addHomeFeatureCard("📘", "تعلم التجويد", "مخارج الحروف وأحكام النون والميم والمدود",
+            "افتح أكاديمية التجويد", Color.rgb(67,54,94), Color.rgb(190,155,235), this::showAdultsAcademy);
+        addHomeFeatureCard("🧒", "تعليم الأطفال", "الحروف العربية والأرقام والألوان مع النطق الصوتي",
+            "ابدأ التعلم", Color.rgb(58,78,65), Color.rgb(145,220,165), this::showKidsLearning);
+        addHomeFeatureCard("🫧", "لعبة فقاعات الألوان", "صوّب واجمع الفقاعات المتشابهة • إعلان مناسب للأطفال أسفل اللعبة",
             "ابدأ اللعب", Color.rgb(25,65,105), Color.rgb(95,190,245), this::showBubbleShooter);
+        addHomeFeatureCard("⭐", "نور بلس", "مسارات تعليمية للكبار والأطفال • ٣٠٬٠٠٠ د.ع شهرياً",
+            "استكشف المميزات", Color.rgb(91,65,35), Color.rgb(218,184,111), this::showNoorPlus);
         addHomeFeatureCard("🏆", "تحدي اليوم", "خمسة أسئلة قرآنية وثقافية • نقاط وشارات تشجيعية",
             "ابدأ التحدي", Color.rgb(89,48,70), Color.rgb(245,155,185), () -> showDailyChallengeQuestion(0, 0));
 
@@ -3271,6 +3277,20 @@ public class MainActivity extends Activity {
         addText("وجّه الكرة نحو اللون نفسه واجمع ثلاث فقاعات أو أكثر لتفجيرها", 14, Color.WHITE);
         BubbleShooterView game = new BubbleShooterView();
         layout.addView(game, new LinearLayout.LayoutParams(-1, dp(610)));
+
+        // Child-directed test banner: replace the test unit ID only after AdMob setup
+        // and the app's Families-policy compliance review.
+        addText("إعلان", 11, Color.LTGRAY);
+        AdView gameBanner = new AdView(this);
+        gameBanner.setAdSize(AdSize.BANNER);
+        gameBanner.setAdUnitId(ADMOB_TEST_BANNER_ID);
+        layout.addView(gameBanner, new LinearLayout.LayoutParams(-1, -2));
+        AdRequest childSafeRequest = new AdRequest.Builder()
+            .tagForChildDirectedTreatment(true)
+            .setMaxAdContentRating("G")
+            .build();
+        gameBanner.loadAd(childSafeRequest);
+
         addButton("إعادة اللعبة", this::showBubbleShooter);
         addButton("العودة إلى عالم الأطفال", this::showKidsSection);
     }
