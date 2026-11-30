@@ -757,6 +757,8 @@ public class MainActivity extends Activity {
         startHomeClock();
 
         // Independent quick-access cards for the main learning paths.
+        addHomeFeatureCard("⚖️", "اسأل عن الحكم الشرعي", "اسأل عن العبادات والمعاملات والأسرة واحصل على إرشاد مع توضيح حدود الإجابة",
+            "اكتب سؤالك", Color.rgb(76,62,38), Color.rgb(232,197,120), this::showAskSharia);
         addHomeFeatureCard("📅", "ختمة القرآن الذكية", "اختر مدة الختمة وتابع صفحاتك وإنجازك اليومي",
             "ابدأ ختمتك", Color.rgb(73,66,43), Color.rgb(230,194,116), this::showSmartKhatma);
         addHomeFeatureCard("👨‍👩‍👧", "العائلة القرآنية", "نظّم ورد العائلة وشارك خطة القراءة مع أهلك",
@@ -3152,6 +3154,93 @@ public class MainActivity extends Activity {
         Toast.makeText(this, value, Toast.LENGTH_LONG).show();
     }
 
+
+
+    void showAskSharia() {
+        setup();
+        addText("⚖️ اسأل عن الحكم الشرعي", 25, Color.rgb(242,211,145));
+        addText("اكتب سؤالك بوضوح، ويمكنك تحديد المذهب أو تركه عاماً. سيحاول المساعد تقديم إرشاد أولي مع بيان مواضع الخلاف، ولا يصدر فتوى ملزمة.", 15, Color.WHITE);
+        addText("اختر المنهج الفقهي (اختياري)", 16, Color.rgb(242,211,145));
+        Spinner madhhab = styledSpinner(new String[]{"عام دون تخصيص مذهب","الفقه الجعفري","الفقه السني - الحنفي","الفقه السني - الشافعي","الفقه السني - المالكي","الفقه السني - الحنبلي"}, 0);
+        layout.addView(madhhab, new LinearLayout.LayoutParams(-1, -2));
+        EditText question = new EditText(this);
+        question.setTextColor(Color.WHITE);
+        question.setHintTextColor(Color.LTGRAY);
+        question.setHint("مثال: ما حكم تأخير صلاة الصبح؟");
+        question.setGravity(Gravity.TOP | Gravity.RIGHT);
+        question.setMinLines(3);
+        question.setPadding(dp(14), dp(12), dp(14), dp(12));
+        question.setBackground(premiumBackground(Color.rgb(25,65,58), Color.rgb(180,145,85), 16));
+        LinearLayout.LayoutParams qp = new LinearLayout.LayoutParams(-1, -2);
+        qp.setMargins(0, dp(12), 0, dp(12));
+        layout.addView(question, qp);
+        TextView answer = new TextView(this);
+        answer.setTextColor(Color.WHITE);
+        answer.setTextSize(16);
+        answer.setGravity(Gravity.RIGHT);
+        answer.setPadding(dp(14), dp(14), dp(14), dp(14));
+        answer.setBackground(premiumBackground(Color.rgb(20,55,51), Color.rgb(100,145,125), 14));
+        answer.setText("ستظهر الإجابة هنا بعد إرسال السؤال.");
+        layout.addView(answer, new LinearLayout.LayoutParams(-1, -2));
+        Button ask = new Button(this);
+        ask.setText("إرسال السؤال");
+        ask.setTextColor(Color.WHITE);
+        ask.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(25,125,100)));
+        layout.addView(ask, new LinearLayout.LayoutParams(-1, -2));
+        ask.setOnClickListener(v -> {
+            String q = question.getText().toString().trim();
+            if (q.length() < 5) { message("اكتب السؤال بتفصيل أكثر."); return; }
+            if (q.length() > 1200) { message("السؤال طويل جداً؛ اختصره إلى 1200 حرف."); return; }
+            ask.setEnabled(false);
+            ask.setText("جارٍ إعداد الإجابة...");
+            answer.setText("نراجع سؤالك الآن. لا تغلق التطبيق.");
+            ensureFirebaseLogin(() -> {
+                FirebaseAuth auth = FirebaseAuth.getInstance();
+                auth.getCurrentUser().getIdToken(false).addOnCompleteListener(this, tokenTask -> {
+                    if (!tokenTask.isSuccessful() || tokenTask.getResult() == null) {
+                        runOnUiThread(() -> { ask.setEnabled(true); ask.setText("إرسال السؤال"); answer.setText("تعذر التحقق من حسابك. حاول مجدداً."); });
+                        return;
+                    }
+                    String token = tokenTask.getResult().getToken();
+                    String school = madhhab.getSelectedItem().toString();
+                    new Thread(() -> {
+                        HttpURLConnection connection = null;
+                        try {
+                            URL url = new URL("https://asia-southeast1-nooralquran-3b05a.cloudfunctions.net/askShariaQuestion");
+                            connection = (HttpURLConnection) url.openConnection();
+                            connection.setRequestMethod("POST");
+                            connection.setConnectTimeout(20000);
+                            connection.setReadTimeout(45000);
+                            connection.setDoOutput(true);
+                            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                            connection.setRequestProperty("Authorization", "Bearer " + token);
+                            JSONObject body = new JSONObject();
+                            body.put("question", q);
+                            body.put("madhhab", school);
+                            byte[] data = body.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                            connection.getOutputStream().write(data);
+                            int status = connection.getResponseCode();
+                            java.io.InputStream stream = status >= 200 && status < 300 ? connection.getInputStream() : connection.getErrorStream();
+                            BufferedReader reader = new BufferedReader(new InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8));
+                            StringBuilder response = new StringBuilder();
+                            String line;
+                            while ((line = reader.readLine()) != null) response.append(line);
+                            reader.close();
+                            JSONObject result = new JSONObject(response.toString());
+                            String shown = status >= 200 && status < 300
+                                ? result.optString("answer", "لم تصل إجابة واضحة.")
+                                : result.optString("error", "تعذر إكمال الطلب حالياً.");
+                            runOnUiThread(() -> { answer.setText(shown); ask.setEnabled(true); ask.setText("إرسال سؤال آخر"); });
+                        } catch (Exception error) {
+                            runOnUiThread(() -> { answer.setText("تعذر الاتصال بالخدمة. تأكد من الإنترنت وحاول لاحقاً."); ask.setEnabled(true); ask.setText("إعادة المحاولة"); });
+                        } finally { if (connection != null) connection.disconnect(); }
+                    }).start();
+                });
+            });
+        });
+        addText("تنبيه: الذكاء الاصطناعي قد يخطئ. لا تعتمد على الإجابة وحدها في الطلاق أو المواريث أو العقود أو المسائل الطبية والمالية الحساسة؛ راجع عالماً مؤهلاً. لا تُدخل أسماء أو معلومات شخصية.", 13, Color.rgb(245,205,150));
+        addButton("العودة إلى الرئيسية", this::home);
+    }
 
     void showSmartKhatma() {
         setup();
