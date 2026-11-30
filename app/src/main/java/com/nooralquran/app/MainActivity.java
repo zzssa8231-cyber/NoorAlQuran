@@ -28,6 +28,7 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.RequestConfiguration;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -117,6 +118,10 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         selectedGovernorate = getSharedPreferences("noor_prefs", MODE_PRIVATE).getString("governorate", "بابل");
         prayerCalculationMethod = getSharedPreferences("noor_prefs", MODE_PRIVATE).getInt("prayer_method", 0);
+        MobileAds.setRequestConfiguration(new RequestConfiguration.Builder()
+            .setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE)
+            .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
+            .build());
         MobileAds.initialize(this, initializationStatus -> {});
         try {
             loadQuran();
@@ -3461,10 +3466,7 @@ public class MainActivity extends Activity {
         gameBanner.setAdSize(AdSize.BANNER);
         gameBanner.setAdUnitId(ADMOB_TEST_BANNER_ID);
         layout.addView(gameBanner, new LinearLayout.LayoutParams(-1, -2));
-        AdRequest childSafeRequest = new AdRequest.Builder()
-            .tagForChildDirectedTreatment(true)
-            .setMaxAdContentRating("G")
-            .build();
+        AdRequest childSafeRequest = new AdRequest.Builder().build();
         gameBanner.loadAd(childSafeRequest);
 
         addButton("إعادة اللعبة", this::showBubbleShooter);
