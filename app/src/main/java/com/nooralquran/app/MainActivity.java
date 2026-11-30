@@ -752,6 +752,10 @@ public class MainActivity extends Activity {
         startHomeClock();
 
         // Independent quick-access cards for the main learning paths.
+        addHomeFeatureCard("📅", "ختمة القرآن الذكية", "اختر مدة الختمة وتابع صفحاتك وإنجازك اليومي",
+            "ابدأ ختمتك", Color.rgb(73,66,43), Color.rgb(230,194,116), this::showSmartKhatma);
+        addHomeFeatureCard("👨‍👩‍👧", "العائلة القرآنية", "نظّم ورد العائلة وشارك خطة القراءة مع أهلك",
+            "افتح ركن العائلة", Color.rgb(48,76,67), Color.rgb(155,215,174), this::showFamilyQuran);
         addHomeFeatureCard("🎧", "التلاوة والاستماع", "اختر القارئ والسورة واستمع إلى القرآن",
             "افتح التلاوة", Color.rgb(27,72,78), Color.rgb(95,190,185), this::audioScreen);
         addHomeFeatureCard("📘", "تعلم التجويد", "مخارج الحروف وأحكام النون والميم والمدود",
@@ -1650,6 +1654,7 @@ public class MainActivity extends Activity {
         addText("🌿 مسارات التعلم", 21, Color.rgb(242, 211, 145));
         addAdultCard("🗣️ تصحيح التلاوة ومخارج الحروف", "تدريبات للاستماع والنطق الصحيح ومراجعة مخارج الحروف", this::showAdultsPremiumInfo);
         addAdultCard("📘 أحكام التجويد", "أحكام النون والميم والمدود والوقف والابتداء", this::showAdultsPremiumInfo);
+        addAdultCard("📝 دروس التجويد التفاعلية", "ابدأ بمقدمة مبسطة وأمثلة تعليمية ومراجعة قصيرة", this::showTajweedLessons);
         addAdultCard("📖 الحفظ والمراجعة", "خطط للحفظ والتثبيت ومتابعة الإنجاز", this::showAdultsPremiumInfo);
         addAdultCard("📝 اختبارات وشهادات", "اختبارات مستوى ومراجعة وشهادات إتمام", this::showAdultsPremiumInfo);
         addText("يمكنك الاستفادة من قراءة القرآن والاستماع والأذكار المتاحة مجاناً في التطبيق.", 14, Color.LTGRAY);
@@ -3142,6 +3147,174 @@ public class MainActivity extends Activity {
         Toast.makeText(this, value, Toast.LENGTH_LONG).show();
     }
 
+
+    void showSmartKhatma() {
+        setup();
+        addText("📅 ختمة القرآن الذكية", 28, Color.rgb(255, 224, 157));
+        addText("خطّة مرنة لمتابعة قراءة القرآن الكريم. عدد صفحات المصحف المعتمد في هذه الخطة ٦٠٤ صفحات.", 15, Color.WHITE);
+        android.content.SharedPreferences prefs = getSharedPreferences("noor_smart_khatma", MODE_PRIVATE);
+        Spinner duration = styledSpinner(new String[]{"٧ أيام","٣٠ يوماً","٦٠ يوماً","٩٠ يوماً"}, prefs.getInt("days_index", 1));
+        addText("اختر مدة الختمة", 17, Color.rgb(255, 224, 157));
+        layout.addView(duration, new LinearLayout.LayoutParams(-1, -2));
+        int savedPage = prefs.getInt("current_page", 1);
+        EditText pageInput = new EditText(this);
+        pageInput.setSingleLine(true);
+        pageInput.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        pageInput.setHint("آخر صفحة وصلت إليها (١ إلى ٦٠٤)");
+        pageInput.setText(String.valueOf(savedPage));
+        pageInput.setTextColor(Color.WHITE);
+        pageInput.setHintTextColor(Color.LTGRAY);
+        pageInput.setGravity(Gravity.CENTER);
+        pageInput.setBackground(premiumBackground(Color.rgb(20,63,56), Color.rgb(190,158,87), 14));
+        layout.addView(pageInput, new LinearLayout.LayoutParams(-1, dp(54)));
+        int[] dayOptions = {7,30,60,90};
+        int days = dayOptions[Math.max(0, Math.min(3, duration.getSelectedItemPosition()))];
+        int dailyPages = (int)Math.ceil(604.0 / days);
+        addText("المعدل التقريبي: " + toArabicDigits(String.valueOf(dailyPages)) + " صفحة يومياً", 18, Color.rgb(255,224,157));
+        android.widget.ProgressBar progress = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progress.setMax(604);
+        progress.setProgress(Math.max(0, Math.min(604, savedPage - 1)));
+        layout.addView(progress, new LinearLayout.LayoutParams(-1, dp(14)));
+        TextView progressLabel = new TextView(this);
+        progressLabel.setText("إنجازك: " + toArabicDigits(String.valueOf(Math.max(0,savedPage-1))) + " من ٦٠٤ صفحة");
+        progressLabel.setTextColor(Color.WHITE);
+        progressLabel.setGravity(Gravity.CENTER);
+        progressLabel.setPadding(0, dp(8), 0, dp(8));
+        layout.addView(progressLabel);
+        duration.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            public void onItemSelected(AdapterView<?> p, View v, int position, long id) {
+                int d = dayOptions[position];
+                addText("المعدل اليومي عند اختيار " + d + " يوماً: " + toArabicDigits(String.valueOf((int)Math.ceil(604.0/d))) + " صفحة تقريباً", 14, Color.rgb(255,224,157));
+                prefs.edit().putInt("days_index", position).apply();
+            }
+            public void onNothingSelected(AdapterView<?> p) {}
+        });
+        addButton("💾 حفظ تقدمي", () -> {
+            String raw = pageInput.getText().toString().trim();
+            int page;
+            try { page = Integer.parseInt(raw); } catch (Exception e) { page = -1; }
+            if (page < 1 || page > 604) {
+                message("أدخل رقم صفحة صحيحاً من ١ إلى ٦٠٤.");
+                return;
+            }
+            prefs.edit().putInt("current_page", page).putInt("days_index", duration.getSelectedItemPosition()).apply();
+            message("تم حفظ تقدم الختمة على هذا الجهاز.");
+            showSmartKhatma();
+        });
+        addButton("📖 متابعة القراءة", () -> {
+            int page;
+            try { page = Integer.parseInt(pageInput.getText().toString().trim()); } catch (Exception e) { page = savedPage; }
+            int index = Math.max(0, Math.min(verses.size()-1, (int)((page-1) * (verses.size()/604.0))));
+            if (verses.size() > 0) {
+                try { showSurah(Integer.parseInt(verses.get(index)[0])); }
+                catch (Exception e) { showSurahs(); }
+            } else showSurahs();
+        });
+        addText("ملاحظة: التقدم محفوظ محلياً على هذا الهاتف. توزيع الصفحات تقريبي، ويمكنك تعديل رقم الصفحة يدوياً.", 13, Color.LTGRAY);
+        addButton("العودة للرئيسية", this::home);
+    }
+
+    void showTajweedLessons() {
+        setup();
+        addText("📘 أكاديمية التجويد والتلاوة", 27, Color.rgb(255,224,157));
+        addText("مقدمة تعليمية مختصرة. يُفضّل عرض التلاوة على معلّم متقن للتصحيح العملي.", 14, Color.WHITE);
+        addAdultCard("١. مخارج الحروف", "تعرّف مواضع خروج الحروف من الجوف والحلق واللسان والشفتين والخيشوم.", () ->
+            message("تدرّب على نطق كل حرف بوضوح، واستعن بمعلم لسماع التصحيح."));
+        addAdultCard("٢. أحكام النون الساكنة والتنوين", "الإظهار، الإدغام، الإقلاب، والإخفاء.", () ->
+            message("هذه أربعة أبواب أساسية. تعلّم لكل حكم حروفه وأمثلة تطبيقية من المصحف."));
+        addAdultCard("٣. أحكام الميم الساكنة", "الإخفاء الشفوي، الإدغام الشفوي، والإظهار الشفوي.", () ->
+            message("انتبه إلى حركة الشفتين والغنة في مواضعها، وتلقَّ التطبيق بالمشافهة."));
+        addAdultCard("٤. المدود", "المد الطبيعي والمدود الفرعية وأزمنتها بحسب الرواية والطريق.", () ->
+            message("ابدأ بالمد الطبيعي، ثم تعلّم أنواع المدود ومقاديرها من معلمك."));
+        addAdultCard("٥. الوقف والابتداء", "مبادئ الوقف الصحيح ومعرفة مواضع استئناف القراءة.", () ->
+            message("لا تقف في موضع يغيّر المعنى، وارجع إلى علامات الوقف ومعلّم التجويد."));
+        addText("اختبار مراجعة سريع", 20, Color.rgb(255,224,157));
+        final String[] q = {"ما عدد أحكام النون الساكنة والتنوين المشهورة؟","ما اسم إخراج الحرف من موضعه؟","ما المد الأصلي الذي لا تقوم ذات حرف المد إلا به؟"};
+        final String[][] opts = {{"أربعة","ثلاثة","خمسة"},{"المخرج","الوقف","الإدغام"},{"المد الطبيعي","المد اللازم","المد العارض"}};
+        final int[] correct = {0,0,0};
+        final int[] idx = {0};
+        final int[] score = {0};
+        TextView question = new TextView(this);
+        question.setText(q[0]);
+        question.setTextColor(Color.WHITE);
+        question.setTextSize(18);
+        question.setGravity(Gravity.CENTER);
+        layout.addView(question);
+        LinearLayout answers = new LinearLayout(this);
+        answers.setOrientation(LinearLayout.VERTICAL);
+        layout.addView(answers);
+        Runnable[] render = new Runnable[1];
+        render[0] = () -> {
+            answers.removeAllViews();
+            if (idx[0] >= q.length) {
+                question.setText("انتهت المراجعة! نتيجتك " + score[0] + " من ٣");
+                return;
+            }
+            question.setText("السؤال " + (idx[0]+1) + " من ٣\n" + q[idx[0]]);
+            for (int k=0;k<3;k++) {
+                final int choice=k;
+                Button b=new Button(this); b.setText(opts[idx[0]][k]); b.setAllCaps(false);
+                answers.addView(b,new LinearLayout.LayoutParams(-1,-2));
+                b.setOnClickListener(v -> {
+                    if (choice==correct[idx[0]]) score[0]++;
+                    idx[0]++;
+                    render[0].run();
+                });
+            }
+        };
+        render[0].run();
+        addText("هذا المحتوى تمهيدي للتعلّم ولا يغني عن التلقي والمشافهة مع معلّم مؤهل.", 13, Color.LTGRAY);
+        addButton("العودة إلى أكاديمية الكبار", this::showAdultsAcademy);
+    }
+
+    void showFamilyQuran() {
+        setup();
+        addText("👨‍👩‍👧 العائلة القرآنية", 27, Color.rgb(255,224,157));
+        addText("نظّموا ورداً عائلياً وشجّعوا بعضكم. هذه النسخة تحفظ السجل على هذا الجهاز ولا تزامنه بين هواتف العائلة.", 14, Color.WHITE);
+        android.content.SharedPreferences prefs = getSharedPreferences("noor_family_plan", MODE_PRIVATE);
+        EditText member = new EditText(this);
+        member.setSingleLine(true);
+        member.setHint("اسم فرد العائلة");
+        member.setTextColor(Color.WHITE);
+        member.setHintTextColor(Color.LTGRAY);
+        member.setBackground(premiumBackground(Color.rgb(20,63,56), Color.rgb(190,158,87), 14));
+        layout.addView(member, new LinearLayout.LayoutParams(-1, dp(52)));
+        EditText pages = new EditText(this);
+        pages.setSingleLine(true);
+        pages.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        pages.setHint("عدد الصفحات التي قرأها اليوم");
+        pages.setTextColor(Color.WHITE);
+        pages.setHintTextColor(Color.LTGRAY);
+        pages.setBackground(premiumBackground(Color.rgb(20,63,56), Color.rgb(190,158,87), 14));
+        layout.addView(pages, new LinearLayout.LayoutParams(-1, dp(52)));
+        TextView records = new TextView(this);
+        records.setText(prefs.getString("records", "لم تُسجّل قراءات عائلية بعد."));
+        records.setTextColor(Color.WHITE);
+        records.setTextSize(16);
+        records.setPadding(0, dp(12), 0, dp(12));
+        layout.addView(records);
+        addButton("➕ إضافة قراءة", () -> {
+            String name=member.getText().toString().trim();
+            int count;
+            try { count=Integer.parseInt(pages.getText().toString().trim()); } catch(Exception e) { count=0; }
+            if(name.isEmpty() || count<1 || count>604) { message("أدخل اسم العضو وعدد صفحات من ١ إلى ٦٠٤."); return; }
+            String old=prefs.getString("records","");
+            if(old.equals("لم تُسجّل قراءات عائلية بعد.")) old="";
+            String updated=old+(old.isEmpty()?"":"\n")+name+" — "+count+" صفحة";
+            prefs.edit().putString("records",updated).apply();
+            showFamilyQuran();
+        });
+        addButton("📤 مشاركة دعوة العائلة", () -> {
+            String share="ندعوكم للانضمام إلى ورد العائلة القرآني في تطبيق نور القرآن. اجعلوا لكم وقتاً يومياً للقراءة والتشجيع.";
+            android.content.Intent intent=new android.content.Intent(android.content.Intent.ACTION_SEND);
+            intent.setType("text/plain");
+            intent.putExtra(android.content.Intent.EXTRA_TEXT,share);
+            startActivity(android.content.Intent.createChooser(intent,"مشاركة دعوة العائلة"));
+        });
+        addText("المزامنة الجماعية المباشرة بين الأجهزة تحتاج إعداد صلاحيات وقاعدة بيانات آمنة، ولم تُفعّل في هذه المرحلة.", 13, Color.rgb(255,190,170));
+        addButton("العودة للرئيسية", this::home);
+    }
+
     void showNoorPlus() {
         setup();
         addText("⭐ نور بلس", 30, Color.rgb(255, 224, 157));
@@ -3152,6 +3325,9 @@ public class MainActivity extends Activity {
             "استكشف أكاديمية الأطفال", Color.rgb(49,65,88), Color.rgb(145,190,245), this::showKidsAcademy);
         addText("السعر المختار: ٣٠٬٠٠٠ دينار عراقي شهرياً", 19, Color.rgb(255, 224, 157));
         addText("مميزات نور بلس المقترحة: مسارات تعليمية منظمة، تمارين إضافية، متابعة التقدم، اختبارات مراجعة، ومحتوى خاص للأطفال والكبار.", 15, Color.WHITE);
+        addAdultCard("📅 خطة الختمة والمتابعة", "تابع تقدمك في ختمة القرآن", this::showSmartKhatma);
+        addAdultCard("🎓 أكاديمية التجويد", "دروس تمهيدية ومراجعات تعليمية", this::showTajweedLessons);
+        addAdultCard("👨‍👩‍👧 العائلة القرآنية", "تنظيم ورد عائلي ومشاركة الخطة", this::showFamilyQuran);
         addText("تنبيه: الاشتراك والدفع التلقائي وفتح المحتوى بعد الشراء غير مفعّلة في هذه النسخة. يلزم ربط Google Play Billing والتحقق من الشراء قبل تحصيل أي مبلغ أو وعد المستخدم بفتح المزايا.", 13, Color.rgb(255, 190, 170));
         addButton("العودة إلى الواجهة الرئيسية", this::home);
     }
