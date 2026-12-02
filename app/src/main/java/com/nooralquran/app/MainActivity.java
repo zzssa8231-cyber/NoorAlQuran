@@ -3159,86 +3159,67 @@ public class MainActivity extends Activity {
     void showAskSharia() {
         setup();
         addText("⚖️ اسأل عن الحكم الشرعي", 25, Color.rgb(242,211,145));
-        addText("اكتب سؤالك بوضوح، ويمكنك تحديد المذهب أو تركه عاماً. سيحاول المساعد تقديم إرشاد أولي مع بيان مواضع الخلاف، ولا يصدر فتوى ملزمة.", 15, Color.WHITE);
-        addText("اختر المنهج الفقهي (اختياري)", 16, Color.rgb(242,211,145));
-        Spinner madhhab = styledSpinner(new String[]{"عام دون تخصيص مذهب","الفقه الجعفري","الفقه السني - الحنفي","الفقه السني - الشافعي","الفقه السني - المالكي","الفقه السني - الحنبلي"}, 0);
-        layout.addView(madhhab, new LinearLayout.LayoutParams(-1, -2));
+        addText("مكتبة إرشادية تعمل دون إنترنت. ابحث في الموضوعات المتاحة أدناه. هذه معلومات عامة وليست فتوى ملزمة، وقد تختلف بعض التفاصيل باختلاف المذهب والحالة.", 15, Color.WHITE);
+
+        String[][] faq = {
+            {"الصلاة|فرض الصلاة|أهمية الصلاة", "الصلاة", "الصلاة عبادة عظيمة وفرض على المسلمين، قال الله تعالى: «إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا» (النساء: ١٠٣).\n\nهذه إشارة إلى وجوب المحافظة على الصلاة في أوقاتها. أما تفاصيل الأداء والأعذار والقضاء فتُراجع فيها أحكام المذهب الذي تتبعه."},
+            {"الصيام|رمضان|فرض الصيام", "الصيام", "فرض الله صيام شهر رمضان، قال تعالى: «كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ» (البقرة: ١٨٣).\n\nتختلف بعض تفاصيل الأعذار والقضاء والفدية بحسب الحالة والمذهب؛ لذلك لا يُحكم فيها دون معرفة التفاصيل."},
+            {"الزكاة|إخراج الزكاة", "الزكاة", "الزكاة حق واجب في أموال وأنواع محددة عند تحقق شروطها. قال تعالى: «وَآتُوا الزَّكَاةَ» (البقرة: ٤٣).\n\nلا يكفي هذا النص وحده لحساب زكاة مال معين؛ فالنصاب والحول ونوع المال والتفاصيل الفقهية تحتاج إلى معرفة الحالة والمذهب."},
+            {"الوالدين|بر الوالدين|الأم|الأب", "بر الوالدين", "أمر القرآن بالإحسان إلى الوالدين، قال تعالى: «وَبِالْوَالِدَيْنِ إِحْسَانًا» (الإسراء: ٢٣).\n\nومن صور البر حسن الكلام والرعاية والمساعدة بالمعروف، مع عدم طاعة أي مخلوق في معصية الله."},
+            {"الغيبة|النميمة", "الغيبة والنميمة", "نهى القرآن عن الغيبة وشبّهها بأمر شديد الكراهة، قال تعالى: «وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا» (الحجرات: ١٢).\n\nإذا وقع الإنسان في ذلك فليتب إلى الله، وليكف عن الأذى، وليحرص على إصلاح ما أفسده دون التسبب بضرر أكبر."},
+            {"التوبة|الاستغفار|الذنب", "التوبة", "باب التوبة مفتوح، قال تعالى: «لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ» (الزمر: ٥٣).\n\nومن معاني التوبة: ترك الذنب والندم عليه والعزم على عدم العودة، ورد حقوق الناس إليهم إذا تعلق الذنب بحقوقهم."},
+            {"القرآن|قراءة القرآن|تلاوة", "قراءة القرآن", "قراءة القرآن وتدبره من أعمال الخير، قال تعالى: «فَاقْرَءُوا مَا تَيَسَّرَ مِنَ الْقُرْآنِ» (المزمل: ٢٠).\n\nاحرص على القراءة الصحيحة والتدبر، واسأل معلماً متقناً لتصحيح التلاوة ومخارج الحروف."}
+        };
+
         EditText question = new EditText(this);
         question.setTextColor(Color.WHITE);
         question.setHintTextColor(Color.LTGRAY);
-        question.setHint("مثال: ما حكم تأخير صلاة الصبح؟");
+        question.setHint("اكتب كلمة مثل: الصلاة أو الصيام أو الزكاة");
         question.setGravity(Gravity.TOP | Gravity.RIGHT);
-        question.setMinLines(3);
+        question.setMinLines(2);
         question.setPadding(dp(14), dp(12), dp(14), dp(12));
         question.setBackground(premiumBackground(Color.rgb(25,65,58), Color.rgb(180,145,85), 16));
         LinearLayout.LayoutParams qp = new LinearLayout.LayoutParams(-1, -2);
         qp.setMargins(0, dp(12), 0, dp(12));
         layout.addView(question, qp);
+
         TextView answer = new TextView(this);
         answer.setTextColor(Color.WHITE);
         answer.setTextSize(16);
         answer.setGravity(Gravity.RIGHT);
         answer.setPadding(dp(14), dp(14), dp(14), dp(14));
         answer.setBackground(premiumBackground(Color.rgb(20,55,51), Color.rgb(100,145,125), 14));
-        answer.setText("ستظهر الإجابة هنا بعد إرسال السؤال.");
+        answer.setText("اختر موضوعاً من المكتبة أو ابحث عنه.\n\nالموضوعات: الصلاة، الصيام، الزكاة، بر الوالدين، الغيبة، التوبة، قراءة القرآن.");
         layout.addView(answer, new LinearLayout.LayoutParams(-1, -2));
-        Button ask = new Button(this);
-        ask.setText("إرسال السؤال");
-        ask.setTextColor(Color.WHITE);
-        ask.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(25,125,100)));
-        layout.addView(ask, new LinearLayout.LayoutParams(-1, -2));
-        ask.setOnClickListener(v -> {
+
+        addButton("🔎 البحث في المكتبة المجانية", () -> {
             String q = question.getText().toString().trim();
-            if (q.length() < 5) { message("اكتب السؤال بتفصيل أكثر."); return; }
-            if (q.length() > 1200) { message("السؤال طويل جداً؛ اختصره إلى 1200 حرف."); return; }
-            ask.setEnabled(false);
-            ask.setText("جارٍ إعداد الإجابة...");
-            answer.setText("نراجع سؤالك الآن. لا تغلق التطبيق.");
-            ensureFirebaseLogin(() -> {
-                FirebaseAuth auth = FirebaseAuth.getInstance();
-                auth.getCurrentUser().getIdToken(false).addOnCompleteListener(this, tokenTask -> {
-                    if (!tokenTask.isSuccessful() || tokenTask.getResult() == null) {
-                        runOnUiThread(() -> { ask.setEnabled(true); ask.setText("إرسال السؤال"); answer.setText("تعذر التحقق من حسابك. حاول مجدداً."); });
-                        return;
+            if (q.length() < 2) {
+                message("اكتب كلمة أو موضوعاً للبحث.");
+                return;
+            }
+            String normalized = q.toLowerCase(Locale.ROOT);
+            boolean found = false;
+            for (String[] item : faq) {
+                String[] terms = item[0].split("\\|");
+                for (String term : terms) {
+                    if (normalized.contains(term) || term.contains(normalized)) {
+                        answer.setText("📖 " + item[1] + "\n\n" + item[2]
+                            + "\n\n────────────\nالمصدر المذكور: القرآن الكريم، والآية موضحة داخل الإجابة."
+                            + "\n\nتنبيه: هذه مادة إرشادية مختصرة وليست فتوى خاصة بحالتك.");
+                        found = true;
+                        break;
                     }
-                    String token = tokenTask.getResult().getToken();
-                    String school = madhhab.getSelectedItem().toString();
-                    new Thread(() -> {
-                        HttpURLConnection connection = null;
-                        try {
-                            URL url = new URL("https://asia-southeast1-nooralquran-3b05a.cloudfunctions.net/askShariaQuestion");
-                            connection = (HttpURLConnection) url.openConnection();
-                            connection.setRequestMethod("POST");
-                            connection.setConnectTimeout(20000);
-                            connection.setReadTimeout(45000);
-                            connection.setDoOutput(true);
-                            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-                            connection.setRequestProperty("Authorization", "Bearer " + token);
-                            JSONObject body = new JSONObject();
-                            body.put("question", q);
-                            body.put("madhhab", school);
-                            byte[] data = body.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
-                            connection.getOutputStream().write(data);
-                            int status = connection.getResponseCode();
-                            java.io.InputStream stream = status >= 200 && status < 300 ? connection.getInputStream() : connection.getErrorStream();
-                            BufferedReader reader = new BufferedReader(new InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8));
-                            StringBuilder response = new StringBuilder();
-                            String line;
-                            while ((line = reader.readLine()) != null) response.append(line);
-                            reader.close();
-                            JSONObject result = new JSONObject(response.toString());
-                            String shown = status >= 200 && status < 300
-                                ? result.optString("answer", "لم تصل إجابة واضحة.")
-                                : result.optString("error", "تعذر إكمال الطلب حالياً.");
-                            runOnUiThread(() -> { answer.setText(shown); ask.setEnabled(true); ask.setText("إرسال سؤال آخر"); });
-                        } catch (Exception error) {
-                            runOnUiThread(() -> { answer.setText("تعذر الاتصال بالخدمة. تأكد من الإنترنت وحاول لاحقاً."); ask.setEnabled(true); ask.setText("إعادة المحاولة"); });
-                        } finally { if (connection != null) connection.disconnect(); }
-                    }).start();
-                });
-            });
+                }
+                if (found) break;
+            }
+            if (!found) {
+                answer.setText("لم نعثر على جواب لهذا السؤال في المكتبة المتاحة دون إنترنت.\n\nلم نخترع لك حكماً. أضفنا موضوعات محدودة حالياً، وسنوسع المكتبة بمعلومات موثقة ومراجعة لاحقاً.");
+            }
         });
-        addText("تنبيه: الذكاء الاصطناعي قد يخطئ. لا تعتمد على الإجابة وحدها في الطلاق أو المواريث أو العقود أو المسائل الطبية والمالية الحساسة؛ راجع عالماً مؤهلاً. لا تُدخل أسماء أو معلومات شخصية.", 13, Color.rgb(245,205,150));
+
+        addText("المذاهب والتفاصيل", 18, Color.rgb(242,211,145));
+        addText("المكتبة الحالية تعرض مبادئ قرآنية عامة ولا تنسب حكماً تفصيلياً إلى مذهب بعينه. مسائل الطلاق والمواريث والعقود والنذور والحقوق المالية والحالات الشخصية تحتاج إلى عالم مؤهل يعرف تفاصيل الواقعة.", 14, Color.WHITE);
         addButton("العودة إلى الرئيسية", this::home);
     }
 
