@@ -3156,11 +3156,54 @@ public class MainActivity extends Activity {
 
 
 
+    String findFreeShariaLibraryAnswer(String rawQuestion) {
+        String q = rawQuestion == null ? "" : rawQuestion.toLowerCase(Locale.ROOT);
+        q = q.replaceAll("[\\u064B-\\u065F\\u0670]", "")
+             .replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+             .replace("ى", "ي").replace("ة", "ه")
+             .replaceAll("[^\\p{L}\\p{N} ]", " ").replaceAll("\\s+", " ").trim();
+
+        if (q.contains("اركان الاسلام") || q.contains("ما هي اركان الاسلام")) {
+            return "المكتبة المجانية — أركان الإسلام\\n\\nأركان الإسلام خمسة: الشهادتان، وإقام الصلاة، وإيتاء الزكاة، وصوم رمضان، وحج البيت لمن استطاع إليه سبيلاً.\\n\\nالمصدر: حديث جبريل المعروف، رواه مسلم. هذه إجابة تعليمية عامة.";
+        }
+        if (q.contains("اركان الايمان")) {
+            return "المكتبة المجانية — أركان الإيمان\\n\\nأركان الإيمان المذكورة في حديث جبريل: الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره.\\n\\nالمصدر: صحيح مسلم، حديث جبريل.";
+        }
+        if (q.contains("عدد الصلوات") || q.contains("الصلوات المفروضه") || q.contains("كم صلاه") || q.contains("كم صلاة")) {
+            return "المكتبة المجانية — الصلوات المفروضة\\n\\nالصلوات اليومية المفروضة خمس: الفجر والظهر والعصر والمغرب والعشاء. قال تعالى: «إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا» (النساء: ١٠٣).";
+        }
+        if (q.contains("الوضوء") || q.contains("كيف اتوضا") || q.contains("نواقض الوضوء")) {
+            return "المكتبة المجانية — الوضوء\\n\\nأصل الوضوء وواجباته ورد في آية الوضوء (المائدة: ٦). أما بعض التفاصيل ونواقض الوضوء ففيها اختلاف بين المذاهب؛ حدّد مذهبك أو اسأل عالماً موثوقاً عن الحالة الخاصة.";
+        }
+        if (q.contains("صيام رمضان") || q.contains("فرض الصيام") || q.contains("حكم صيام رمضان")) {
+            return "المكتبة المجانية — صيام رمضان\\n\\nصيام شهر رمضان فريضة على المسلم المكلّف المستطيع، قال تعالى: «كُتِبَ عَلَيْكُمُ الصِّيَامُ» (البقرة: ١٨٣). وتفاصيل المرض والسفر والحمل والقضاء والفدية تختلف باختلاف الحالة وبعضها محل خلاف فقهي.";
+        }
+        if (q.contains("الزكاه") || q.contains("زكاة المال") || q.contains("نصاب الزكاه")) {
+            return "المكتبة المجانية — الزكاة\\n\\nالزكاة عبادة مالية واجبة عند تحقق شروطها. يختلف حساب النصاب والحول وبعض أنواع الأموال باختلاف المال والفقه المتّبع؛ لا تعتمد على هذه الإجابة لحساب مبلغك النهائي، واستعن بجهة شرعية موثوقة.";
+        }
+        if (q.contains("بر الوالدين") || q.contains("حقوق الوالدين") || q.contains("عقوق الوالدين")) {
+            return "المكتبة المجانية — بر الوالدين\\n\\nأمر الله بالإحسان إلى الوالدين، قال تعالى: «وَبِالْوَالِدَيْنِ إِحْسَانًا» (الإسراء: ٢٣). ويكون البر بالقول الطيب والرعاية والمعروف، ولا طاعة لمخلوق في معصية الخالق.";
+        }
+        if (q.contains("غيبه") || q.contains("الغيبة") || q.contains("حكم الغيبه")) {
+            return "المكتبة المجانية — الغيبة\\n\\nنهى القرآن عن الغيبة، قال تعالى: «وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا» (الحجرات: ١٢). وإذا تعلّق الأمر برد مظلمة أو التحذير من ضرر فله تفصيل يقدّره أهل العلم.";
+        }
+        if (q.contains("التوبه") || q.contains("اتوب") || q.contains("التوبة") || q.contains("الاستغفار")) {
+            return "المكتبة المجانية — التوبة\\n\\nباب التوبة مفتوح، قال تعالى: «لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ» (الزمر: ٥٣). ومن معاني التوبة الإقلاع عن الذنب والندم والعزم على عدم العودة، ورد حقوق الناس إن تعلّق الذنب بحقوقهم.";
+        }
+        if (q.contains("قراءه القران") || q.contains("قراءة القرآن") || q.contains("فضل القران") || q.contains("تلاوة القران")) {
+            return "المكتبة المجانية — قراءة القرآن\\n\\nقراءة القرآن وتدبره من أجلّ أعمال العبادة، قال تعالى: «فَاقْرَءُوا مَا تَيَسَّرَ مِنَ الْقُرْآنِ» (المزمل: ٢٠). ويُستحب للمسلم أن يقرأ بتدبر واحترام.";
+        }
+        if (q.contains("السلام عليكم") || q.equals("افشاء السلام") || q.contains("رد السلام")) {
+            return "المكتبة المجانية — السلام\\n\\nإفشاء السلام من مكارم الأخلاق الإسلامية، وردّ التحية مأمور به في قوله تعالى: «وَإِذَا حُيِّيتُمْ بِتَحِيَّةٍ فَحَيُّوا بِأَحْسَنَ مِنْهَا أَوْ رُدُّوهَا» (النساء: ٨٦).";
+        }
+        return null;
+    }
+
     void showAskSharia() {
         setup();
         layout.setPadding(dp(16), dp(14), dp(16), dp(24));
         addText("⚖️ اسأل عن الحكم الشرعي", 26, Color.rgb(242,211,145));
-        addText("اكتب سؤالك بوضوح، وسيقدّم لك مساعد نور القرآن إجابة تثقيفية مع بيان مواضع الخلاف وحدود الجواب.", 15, Color.WHITE);
+        addText("اختر المكتبة الشرعية المجانية للإجابات الأساسية، أو اسأل الذكاء الاصطناعي عن سؤال جديد. الإجابات للتثقيف وليست فتاوى ملزمة.", 15, Color.WHITE);
 
         addText("المنهج الفقهي (اختياري)", 16, Color.rgb(242,211,145));
         String[] madhhabs = {
@@ -3199,8 +3242,44 @@ public class MainActivity extends Activity {
         answer.setText("ستظهر الإجابة هنا بعد إرسال سؤالك.");
         layout.addView(answer, new LinearLayout.LayoutParams(-1, -2));
 
+        Button libraryButton = new Button(this);
+        libraryButton.setText("📚 ابحث في المكتبة الشرعية المجانية");
+        libraryButton.setAllCaps(false);
+        libraryButton.setTextColor(Color.WHITE);
+        libraryButton.setBackground(premiumBackground(Color.rgb(25,92,72), Color.rgb(180,145,85), 16));
+        layout.addView(libraryButton, new LinearLayout.LayoutParams(-1, -2));
+        libraryButton.setOnClickListener(v -> {
+            String q = question.getText().toString().trim();
+            if (q.length() < 3) {
+                message("اكتب سؤالاً أو اختر موضوعاً من المكتبة.");
+                return;
+            }
+            String localAnswer = findFreeShariaLibraryAnswer(q);
+            if (localAnswer == null) {
+                answer.setText("لم نعثر على إجابة لهذا السؤال في المكتبة المجانية حالياً. استخدم زر الذكاء الاصطناعي للسؤال الجديد، أو راجع عالماً موثوقاً.");
+            } else {
+                answer.setText(localAnswer + "\\n\\nإذا كانت حالتك خاصة أو تتعلق بحقوق الآخرين، فاعرض التفاصيل على جهة إفتاء مؤهلة.");
+            }
+        });
+
+        addText("أسئلة شائعة في المكتبة المجانية", 17, Color.rgb(242,211,145));
+        String[] commonQuestions = {"أركان الإسلام", "أركان الإيمان", "عدد الصلوات المفروضة", "الوضوء", "صيام رمضان", "الزكاة", "بر الوالدين", "الغيبة", "التوبة", "قراءة القرآن"};
+        for (String item : commonQuestions) {
+            TextView topic = new TextView(this);
+            topic.setText("• " + item);
+            topic.setTextColor(Color.WHITE);
+            topic.setTextSize(15);
+            topic.setPadding(dp(12), dp(7), dp(12), dp(7));
+            topic.setOnClickListener(v -> {
+                question.setText(item);
+                String localAnswer = findFreeShariaLibraryAnswer(item);
+                answer.setText(localAnswer == null ? "لا تتوفر إجابة لهذا الموضوع حالياً." : localAnswer);
+            });
+            layout.addView(topic, new LinearLayout.LayoutParams(-1, -2));
+        }
+
         Button send = new Button(this);
-        send.setText("إرسال السؤال والحصول على الإجابة");
+        send.setText("🤖 اسأل الذكاء الاصطناعي عن سؤال جديد");
         send.setAllCaps(false);
         send.setTextColor(Color.WHITE);
         send.setBackground(premiumBackground(Color.rgb(30,112,82), Color.rgb(232,197,120), 16));
