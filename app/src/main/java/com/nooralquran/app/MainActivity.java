@@ -3196,6 +3196,58 @@ public class MainActivity extends Activity {
         if (q.contains("السلام عليكم") || q.equals("افشاء السلام") || q.contains("رد السلام")) {
             return "المكتبة المجانية — السلام\\n\\nإفشاء السلام من مكارم الأخلاق الإسلامية، وردّ التحية مأمور به في قوله تعالى: «وَإِذَا حُيِّيتُمْ بِتَحِيَّةٍ فَحَيُّوا بِأَحْسَنَ مِنْهَا أَوْ رُدُّوهَا» (النساء: ٨٦).";
         }
+
+        if (q.contains("الصلاه") || q.contains("كيف اصلي") || q.contains("صفة الصلاة")) {
+            return "المكتبة المجانية — الصلاة\\n\\nالصلاة عبادة عظيمة، ويُرجع في تفاصيل صفتها وأجزائها إلى تعليمات المذهب الذي تتبعه؛ فبعض التفاصيل تختلف بين المذاهب. قال تعالى: «وَأَقِيمُوا الصَّلَاةَ» (البقرة: ٤٣). تعلّمها عملياً من مصدر موثوق أو معلّم مؤهل.";
+        }
+        if (q.contains("صلاة الجمعه") || q.contains("الجمعة") || q.contains("يوم الجمعه")) {
+            return "المكتبة المجانية — يوم الجمعة\\n\\nللجمعة منزلة عظيمة، وقد خُصصت سورة باسمها، قال تعالى: «يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ» (الجمعة: ٩). أحكام وجوبها وشروطها وتفاصيلها تُسأل بحسب المذهب والظروف.";
+        }
+        if (q.contains("زكاة الفطر") || q.contains("صدقة الفطر")) {
+            return "المكتبة المجانية — زكاة الفطر\\n\\nزكاة الفطر من أحكام ختام شهر رمضان، وتفاصيل وقت إخراجها ومقدارها ونوع ما يخرج فيها تختلف بحسب الفقه المتبع والجهة الشرعية في البلد. راجع مرجعك أو جهة إفتاء موثوقة لتحديد المقدار لهذا العام.";
+        }
+        if (q.contains("الحج") || q.contains("مناسك الحج") || q.contains("العمرة")) {
+            return "المكتبة المجانية — الحج والعمرة\\n\\nالحج إلى البيت واجب على المستطيع، قال تعالى: «وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا» (آل عمران: ٩٧). وللمناسك أركان وواجبات ومحظورات وتفاصيل تختلف في بعض جزئياتها؛ تعلّمها من دليل معتمد لمذهبك قبل السفر.";
+        }
+        if (q.contains("الربا") || q.contains("الفائده البنكيه") || q.contains("فوائد البنك")) {
+            return "المكتبة المجانية — الربا والمعاملات المالية\\n\\nورد تحريم الربا في القرآن، ومنها قوله تعالى: «وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا» (البقرة: ٢٧٥). لكن توصيف منتج مصرفي أو عقد معاصر يحتاج إلى معرفة شروطه ورسومه وطبيعته؛ لا تحكم على معاملة بعينها من هذا الملخص، واعرض العقد على مختص شرعي موثوق.";
+        }
+        if (q.contains("الطلاق") || q.contains("طلاق") || q.contains("الخلع")) {
+            return "المكتبة المجانية — مسائل الطلاق والأسرة\\n\\nالطلاق والخلع من المسائل التي تتوقف على ألفاظ محددة ووقائع وشروط وتفاصيل فقهية وقانونية. لا يمكن إصدار حكم لحالة بعينها من إجابة آلية. يُرجى مراجعة عالم مؤهل أو جهة إفتاء رسمية في بلدك مع عرض التفاصيل كاملة.";
+        }
+        if (q.contains("الميراث") || q.contains("المواريث") || q.contains("الورث")) {
+            return "المكتبة المجانية — المواريث\\n\\nقسمة التركات لها أنصبة وشروط وحقوق متعلقة بالتركة، وتتأثر بوجود الورثة والديون والوصايا وغيرها. لا تعتمد على حساب آلي أو هذه الإجابة لتقسيم تركة فعلية؛ راجع قاضياً أو مختصاً بالمواريث وجهة شرعية موثوقة.";
+        }
+        if (q.contains("الغيبه") || q.contains("النميمه") || q.contains("الكذب")) {
+            return "المكتبة المجانية — حفظ اللسان\\n\\nيدعو الإسلام إلى الصدق وحفظ اللسان، ونهى القرآن عن الغيبة في سورة الحجرات (الآية ١٢)، وعن قول الزور في سورة الحج (الآية ٣٠). وقد توجد حالات استثنائية لذكر أمرٍ لدفع ضرر أو طلب حق، وتحتاج إلى تقدير أهل العلم.";
+        }
+        if (q.contains("الجار") || q.contains("حق الجار")) {
+            return "المكتبة المجانية — حق الجار\\n\\nأوصى القرآن بالإحسان إلى الجار، قال تعالى: «وَالْجَارِ ذِي الْقُرْبَىٰ وَالْجَارِ الْجُنُبِ» (النساء: ٣٦). ومن الإحسان كف الأذى، وحسن المعاملة، ومراعاة حاجته بحسب الاستطاعة.";
+        }
+        if (q.contains("الامانه") || q.contains("الصدق") || q.contains("الوفاء")) {
+            return "المكتبة المجانية — الأمانة والصدق\\n\\nأمر الله بأداء الأمانات، قال تعالى: «إِنَّ اللَّهَ يَأْمُرُكُمْ أَنْ تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا» (النساء: ٥٨). والصدق والوفاء من الأخلاق التي تحفظ الحقوق والثقة بين الناس.";
+        }
+        if (q.contains("الدعاء") || q.contains("ادعيه") || q.contains("كيف ادعو")) {
+            return "المكتبة المجانية — الدعاء\\n\\nالدعاء عبادة، قال تعالى: «ادْعُونِي أَسْتَجِبْ لَكُمْ» (غافر: ٦٠). يجوز للمسلم أن يدعو الله بخيري الدنيا والآخرة، مع الإخلاص وحسن الظن وعدم الاستعجال. لا يلزم صيغة واحدة لكل دعاء.";
+        }
+        if (q.contains("الصدقه") || q.contains("التصدق") || q.contains("الصدقات")) {
+            return "المكتبة المجانية — الصدقة\\n\\nحثّ القرآن على الإنفاق في وجوه الخير، قال تعالى: «مَثَلُ الَّذِينَ يُنْفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ» (البقرة: ٢٦١). والصدقة التطوعية غير الزكاة الواجبة؛ ولكل منهما أحكامها ومصارفها.";
+        }
+        if (q.contains("الحيض") || q.contains("الدوره الشهريه") || q.contains("النفاس")) {
+            return "المكتبة المجانية — أحكام الحيض والنفاس\\n\\nتتعلق بهذه المسائل أحكام الصلاة والصيام والطهارة، وتختلف بعض التفاصيل ومدد الأحكام بين المذاهب، كما تتأثر بالحالة الصحية. لا تعتمدي على إجابة عامة لحالة خاصة؛ اسألي عالمة أو جهة إفتاء موثوقة تتبعينها.";
+        }
+        if (q.contains("السفر") || q.contains("قصر الصلاة") || q.contains("صلاة المسافر")) {
+            return "المكتبة المجانية — أحكام السفر\\n\\nوردت أحكام خاصة بالصلاة في السفر، لكن مسافة السفر ومدته وشروط القصر والجمع تختلف بين المذاهب وبعض الحالات. حدّد مذهبك وظروف رحلتك واسأل جهة موثوقة قبل العمل بحكم تفصيلي.";
+        }
+        if (q.contains("اليمين") || q.contains("الحلف") || q.contains("كفارة اليمين")) {
+            return "المكتبة المجانية — الأيمان والكفارات\\n\\nلليمين أحكام تتعلق باللفظ والنية والقصد، وقد تجب كفارة في بعض الصور. قال تعالى في كفارة اليمين: سورة المائدة، الآية ٨٩. لا يمكن تحديد الحكم أو الكفارة دون معرفة اللفظ والظروف؛ راجع عالماً موثوقاً.";
+        }
+        if (q.contains("النجاسه") || q.contains("طهاره") || q.contains("الطهارة")) {
+            return "المكتبة المجانية — الطهارة\\n\\nالطهارة من أبواب العبادات، وتشمل أحكام الوضوء والغسل وإزالة النجاسة. تفاصيل أنواع النجاسات وكيفية التطهير تختلف في بعض المسائل بين المذاهب؛ ارجع إلى دليل فقهي موثوق يتبع مذهبك.";
+        }
+        if (q.contains("الزواج") || q.contains("النكاح") || q.contains("الزوجه") || q.contains("الزوج")) {
+            return "المكتبة المجانية — الزواج والأسرة\\n\\nيقوم الزواج في الإسلام على المودة والرحمة وحفظ الحقوق، قال تعالى: «وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً» (الروم: ٢١). شروط العقد والولاية والشهود والحقوق التفصيلية مسائل فقهية وقانونية يجب سؤال جهة مؤهلة عنها.";
+        }
         return null;
     }
 
@@ -3203,7 +3255,7 @@ public class MainActivity extends Activity {
         setup();
         layout.setPadding(dp(16), dp(14), dp(16), dp(24));
         addText("⚖️ اسأل عن الحكم الشرعي", 26, Color.rgb(242,211,145));
-        addText("اختر المكتبة الشرعية المجانية للإجابات الأساسية، أو اسأل الذكاء الاصطناعي عن سؤال جديد. الإجابات للتثقيف وليست فتاوى ملزمة.", 15, Color.WHITE);
+        addText("تصفّح المكتبة الشرعية المجانية واختر الموضوع الأقرب لسؤالك. الإجابات للتثقيف وليست فتاوى ملزمة.", 15, Color.WHITE);
 
         addText("المنهج الفقهي (اختياري)", 16, Color.rgb(242,211,145));
         String[] madhhabs = {
@@ -3256,14 +3308,14 @@ public class MainActivity extends Activity {
             }
             String localAnswer = findFreeShariaLibraryAnswer(q);
             if (localAnswer == null) {
-                answer.setText("لم نعثر على إجابة لهذا السؤال في المكتبة المجانية حالياً. استخدم زر الذكاء الاصطناعي للسؤال الجديد، أو راجع عالماً موثوقاً.");
+                answer.setText("لم نعثر على إجابة لهذا السؤال في المكتبة المحلية حالياً. جرّب اختيار موضوع قريب، أو راجع عالماً موثوقاً.");
             } else {
                 answer.setText(localAnswer + "\\n\\nإذا كانت حالتك خاصة أو تتعلق بحقوق الآخرين، فاعرض التفاصيل على جهة إفتاء مؤهلة.");
             }
         });
 
         addText("أسئلة شائعة في المكتبة المجانية", 17, Color.rgb(242,211,145));
-        String[] commonQuestions = {"أركان الإسلام", "أركان الإيمان", "عدد الصلوات المفروضة", "الوضوء", "صيام رمضان", "الزكاة", "بر الوالدين", "الغيبة", "التوبة", "قراءة القرآن"};
+        String[] commonQuestions = {"أركان الإسلام", "أركان الإيمان", "عدد الصلوات المفروضة", "الصلاة", "الوضوء", "الطهارة", "صيام رمضان", "الزكاة", "زكاة الفطر", "الحج والعمرة", "صلاة الجمعة", "السفر وقصر الصلاة", "بر الوالدين", "حق الجار", "الأمانة والصدق", "الغيبة والنميمة", "التوبة", "الدعاء", "الصدقة", "قراءة القرآن", "الربا والمعاملات", "الزواج والأسرة", "الطلاق", "المواريث", "الحيض والنفاس", "الأيمان والكفارات"}
         for (String item : commonQuestions) {
             TextView topic = new TextView(this);
             topic.setText("• " + item);
@@ -3278,89 +3330,7 @@ public class MainActivity extends Activity {
             layout.addView(topic, new LinearLayout.LayoutParams(-1, -2));
         }
 
-        Button send = new Button(this);
-        send.setText("🤖 اسأل الذكاء الاصطناعي عن سؤال جديد");
-        send.setAllCaps(false);
-        send.setTextColor(Color.WHITE);
-        send.setBackground(premiumBackground(Color.rgb(30,112,82), Color.rgb(232,197,120), 16));
-        LinearLayout.LayoutParams sendParams = new LinearLayout.LayoutParams(-1, -2);
-        sendParams.setMargins(0, dp(14), 0, dp(8));
-        layout.addView(send, sendParams);
-
-        send.setOnClickListener(v -> {
-            String q = question.getText().toString().trim();
-            if (q.length() < 5 || q.length() > 1200) {
-                message("اكتب سؤالاً واضحاً من ٥ إلى ١٢٠٠ حرف.");
-                return;
-            }
-            String madhhab = String.valueOf(madhhabPicker.getSelectedItem());
-            send.setEnabled(false);
-            send.setText("جارٍ إعداد الإجابة...");
-            answer.setText("يرجى الانتظار... يتم إرسال السؤال بأمان إلى خدمة نور القرآن.");
-            ensureFirebaseLogin(() -> FirebaseAuth.getInstance().getCurrentUser()
-                .getIdToken(false).addOnCompleteListener(this, tokenTask -> {
-                    if (!tokenTask.isSuccessful() || tokenTask.getResult() == null) {
-                        send.setEnabled(true);
-                        send.setText("إعادة المحاولة");
-                        answer.setText("تعذر التحقق من جلسة الدخول. تحقق من الإنترنت وحاول مجدداً.");
-                        return;
-                    }
-                    final String idToken = tokenTask.getResult().getToken();
-                    new Thread(() -> {
-                        HttpURLConnection connection = null;
-                        String resultText;
-                        try {
-                            URL url = new URL("https://asia-southeast1-nooralquran-3b05a.cloudfunctions.net/askShariaQuestion");
-                            connection = (HttpURLConnection) url.openConnection();
-                            connection.setRequestMethod("POST");
-                            connection.setConnectTimeout(20000);
-                            connection.setReadTimeout(60000);
-                            connection.setDoOutput(true);
-                            connection.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
-                            connection.setRequestProperty("Accept", "application/json");
-                            connection.setRequestProperty("Authorization", "Bearer " + idToken);
-
-                            JSONObject payload = new JSONObject();
-                            payload.put("question", q);
-                            payload.put("madhhab", madhhab);
-                            byte[] body = payload.toString().getBytes("UTF-8");
-                            connection.setFixedLengthStreamingMode(body.length);
-                            try (java.io.OutputStream output = connection.getOutputStream()) {
-                                output.write(body);
-                                output.flush();
-                            }
-
-                            int status = connection.getResponseCode();
-                            java.io.InputStream stream = status >= 200 && status < 300
-                                ? connection.getInputStream() : connection.getErrorStream();
-                            StringBuilder responseBody = new StringBuilder();
-                            if (stream != null) {
-                                try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, "UTF-8"))) {
-                                    String line;
-                                    while ((line = reader.readLine()) != null) responseBody.append(line);
-                                }
-                            }
-                            JSONObject responseJson = responseBody.length() > 0
-                                ? new JSONObject(responseBody.toString()) : new JSONObject();
-                            if (status >= 200 && status < 300) {
-                                resultText = responseJson.optString("answer", "لم تصل إجابة قابلة للعرض. حاول مرة أخرى.");
-                            } else {
-                                resultText = responseJson.optString("error", "تعذر الحصول على الإجابة حالياً. حاول لاحقاً.");
-                            }
-                        } catch (Exception error) {
-                            resultText = "تعذر الاتصال بخدمة الإجابة. تحقق من الإنترنت وإعداد Firebase ثم حاول مجدداً.";
-                        } finally {
-                            if (connection != null) connection.disconnect();
-                        }
-                        final String finalAnswer = resultText;
-                        runOnUiThread(() -> {
-                            answer.setText(finalAnswer);
-                            send.setEnabled(true);
-                            send.setText("إرسال سؤال آخر");
-                        });
-                    }).start();
-                }));
-        });
+        addText("📖 تعمل المكتبة على هذا الجهاز دون اتصال بخدمة ذكاء اصطناعي مدفوعة. إذا لم تجد موضوعك، لا تُصدر حكماً من التخمين؛ راجع عالماً أو جهة إفتاء موثوقة.", 14, Color.rgb(255,224,157));
 
         addText("تنبيه مهم: هذه الخدمة للمعلومات والتثقيف وليست جهة إفتاء ولا تصدر حكماً ملزماً. قد تحتاج مسائل الطلاق والمواريث والعقود والحقوق إلى عرض التفاصيل على عالم أو جهة إفتاء موثوقة. لا ترسل بياناتك الشخصية.", 13, Color.rgb(255,205,165));
         addButton("العودة إلى الرئيسية", this::home);
