@@ -769,6 +769,8 @@ public class MainActivity extends Activity {
             "افتح أكاديمية التجويد", Color.rgb(67,54,94), Color.rgb(190,155,235), this::showAdultsAcademy);
         addHomeFeatureCard("🧒", "تعليم الأطفال", "الحروف العربية والأرقام والألوان مع النطق الصوتي",
             "ابدأ التعلم", Color.rgb(58,78,65), Color.rgb(145,220,165), this::showKidsLearning);
+        addHomeFeatureCard("🎬", "سينما نور للأطفال", "قصص وأفلام عربية تعليمية • مدة الفيلم المستهدفة ٥ دقائق",
+            "افتح السينما", Color.rgb(76,58,91), Color.rgb(220,185,245), this::showNoorKidsCinema);
         addHomeFeatureCard("🫧", "لعبة فقاعات الألوان", "صوّب واجمع الفقاعات المتشابهة • إعلان مناسب للأطفال أسفل اللعبة",
             "ابدأ اللعب", Color.rgb(25,65,105), Color.rgb(95,190,245), this::showBubbleShooter);
         addHomeFeatureCard("⭐", "نور بلس", "مسارات تعليمية للكبار والأطفال • ٣٠٬٠٠٠ د.ع شهرياً",
