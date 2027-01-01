@@ -3,7 +3,7 @@ name: Build NoorAlQuran APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/noor-kids-cinema]
 
 jobs:
   build:
